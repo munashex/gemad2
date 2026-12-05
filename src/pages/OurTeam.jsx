@@ -105,14 +105,7 @@ const OurTeam = () => {
                 'Over 15 years of experience in mineral exploration, mining geology, and resource development. Experienced in geological mapping, drilling programme management, core logging, geochemical analysis, QA/QC implementation, and 3D geological modelling across commodities including gold, PGEs, and coal. Skilled in technical reporting, geological interpretation, and resource support within both underground and exploration environments.',
             image: null,
         },
-        {
-            name: 'Isaac Mabonda',
-            position: 'Exploration Geologist',
-            qualifications: 'BSc (Hons) Geology | Pr.Sci.Nat',
-            experience:
-                'Over 14 years of experience in open-cast mining, production geology, and greenfield exploration projects. Skilled in geological control, grade management, drill supervision, geological modelling, and exploration programme management across commodities including chromite, PGE, coal, iron ore, gold, nickel, and manganese. Experienced in both South African and international mining environments.',
-            image: IsaacImg,
-        },
+        
         {
             name: 'Njabulo Mxusile',
             position: 'Environmental Consultant',
