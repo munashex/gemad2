@@ -105,7 +105,7 @@ const OurTeam = () => {
                 'Over 15 years of experience in mineral exploration, mining geology, and resource development. Experienced in geological mapping, drilling programme management, core logging, geochemical analysis, QA/QC implementation, and 3D geological modelling across commodities including gold, PGEs, and coal. Skilled in technical reporting, geological interpretation, and resource support within both underground and exploration environments.',
             image: null,
         },
-        
+
         {
             name: 'Njabulo Mxusile',
             position: 'Environmental Consultant',
@@ -149,7 +149,7 @@ const OurTeam = () => {
                 <div className="relative h-full flex items-center px-6 xl:px-16">
                     <div className="max-w-3xl space-y-5">
                         {/* Breadcrumb - fade from left */}
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.5, delay: 0.2 }}
@@ -161,7 +161,7 @@ const OurTeam = () => {
                         </motion.div>
 
                         {/* Badge - fade from left */}
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.5, delay: 0.4 }}
@@ -174,7 +174,7 @@ const OurTeam = () => {
                         </motion.div>
 
                         {/* Heading - fade from left with letter animation */}
-                        <motion.h1 
+                        <motion.h1
                             initial={{ opacity: 0, x: -60 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.8, delay: 0.6 }}
@@ -193,7 +193,7 @@ const OurTeam = () => {
                         </motion.h1>
 
                         {/* Description - fade from left */}
-                        <motion.p 
+                        <motion.p
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6, delay: 0.8 }}
@@ -239,33 +239,41 @@ const OurTeam = () => {
                 </div>
             </ScrollReveal>
 
-            {/* CONNECTOR LINES */}
-            <div className="px-6 xl:px-16 overflow-hidden" style={{ height: '56px' }}>
-                <svg
-                    viewBox="0 0 1000 56"
-                    preserveAspectRatio="xMidYMid meet"
-                    className="w-full h-full"
-                    aria-hidden="true"
-                >
-                    <line x1="500" y1="0"  x2="500" y2="22" stroke="#c89a60" strokeWidth="1.5" strokeDasharray="5 3" strokeOpacity="0.7" />
-                    <line x1="100" y1="22" x2="900" y2="22" stroke="#c89a60" strokeWidth="1.5" strokeDasharray="5 3" strokeOpacity="0.7" />
-                    <line x1="100" y1="22" x2="100" y2="50" stroke="#c89a60" strokeWidth="1.5" strokeDasharray="5 3" strokeOpacity="0.7" />
-                    <line x1="300" y1="22" x2="300" y2="50" stroke="#c89a60" strokeWidth="1.5" strokeDasharray="5 3" strokeOpacity="0.7" />
-                    <line x1="500" y1="22" x2="500" y2="50" stroke="#c89a60" strokeWidth="1.5" strokeDasharray="5 3" strokeOpacity="0.7" />
-                    <line x1="700" y1="22" x2="700" y2="50" stroke="#c89a60" strokeWidth="1.5" strokeDasharray="5 3" strokeOpacity="0.7" />
-                    <line x1="900" y1="22" x2="900" y2="50" stroke="#c89a60" strokeWidth="1.5" strokeDasharray="5 3" strokeOpacity="0.7" />
-                    <circle cx="100" cy="52" r="3" fill="#c89a60" fillOpacity="0.45" stroke="#764f24" strokeWidth="1.2" />
-                    <circle cx="300" cy="52" r="3" fill="#c89a60" fillOpacity="0.45" stroke="#764f24" strokeWidth="1.2" />
-                    <circle cx="500" cy="52" r="3" fill="#c89a60" fillOpacity="0.45" stroke="#764f24" strokeWidth="1.2" />
-                    <circle cx="700" cy="52" r="3" fill="#c89a60" fillOpacity="0.45" stroke="#764f24" strokeWidth="1.2" />
-                    <circle cx="900" cy="52" r="3" fill="#c89a60" fillOpacity="0.45" stroke="#764f24" strokeWidth="1.2" />
-                </svg>
+            {/* CONNECTOR LINES (large screens only, aligned to the team grid) */}
+            <div className="hidden lg:block px-6 xl:px-16">
+                <div className="max-w-7xl mx-auto relative h-14">
+                    {/* stem down from Managing Director (centered) */}
+                    <div className="absolute left-1/2 top-0 h-5 -translate-x-1/2 border-l-[1.5px] border-dashed border-[#c89a60]/70" />
+
+                    {/* same grid + gap as the team cards, so lines line up exactly */}
+                    <div
+                        className="absolute inset-0 grid gap-5"
+                        style={{ gridTemplateColumns: `repeat(${teamMembers.length}, minmax(0, 1fr))` }}
+                    >
+                        {teamMembers.map((_, idx) => (
+                            <div key={idx} className="relative">
+                                {/* horizontal bar, bridging the gap between neighbouring cells */}
+                                <div
+                                    className="absolute top-5 border-t-[1.5px] border-dashed border-[#c89a60]/70"
+                                    style={{
+                                        left: idx === 0 ? '50%' : '-0.625rem',
+                                        right: idx === teamMembers.length - 1 ? '50%' : '-0.625rem',
+                                    }}
+                                />
+                                {/* drop line to the card */}
+                                <div className="absolute left-1/2 top-5 h-9 -translate-x-1/2 border-l-[1.5px] border-dashed border-[#c89a60]/70" />
+                                {/* dot */}
+                                <div className="absolute left-1/2 top-[52px] h-[7px] w-[7px] -translate-x-1/2 rounded-full border border-[#764f24] bg-[#c89a60]/45" />
+                            </div>
+                        ))}
+                    </div>
+                </div>
             </div>
 
             {/* TEAM MEMBERS GRID */}
-            <div className="bg-white px-6 xl:px-16 pb-20 lg:pb-24">
+            <div className="bg-white px-6 xl:px-16 pb-20 lg:pb-24 pt-10 lg:pt-0">
                 <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {teamMembers.map((member, idx) => (
                             <motion.div
                                 key={idx}
